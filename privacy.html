@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidad / Privacy Policy | ModOff</title>
+  <style>
+    :root {
+      --bg: #0D1117;
+      --card-bg: #161B22;
+      --border: #30363D;
+      --accent: #38BDF8;
+      --text-main: #F0F6FC;
+      --text-muted: #8B949E;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      padding: 32px 16px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #0D1117;
+      border-color: var(--accent);
+    }
+    .header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .logo-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+    h1 {
+      font-size: 26px;
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+    .meta {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    h2 {
+      font-size: 19px;
+      color: var(--accent);
+      margin: 26px 0 12px 0;
+    }
+    p, ul {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+    strong { color: var(--text-main); }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    code {
+      background: rgba(255,255,255,0.06);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      margin-top: 32px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .hidden { display: none; }
+    @media (max-width: 600px) {
+      .container { padding: 22px; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <button id="btn-es" class="lang-btn active" onclick="setLang('es')">Español</button>
+      <button id="btn-en" class="lang-btn" onclick="setLang('en')">English</button>
+    </div>
+
+    <!-- ==================== ESPAÑOL ==================== -->
+    <div id="content-es">
+      <div class="header">
+        <div class="logo-badge">💤</div>
+        <div>
+          <h1>Política de Privacidad</h1>
+          <div class="meta"><strong>ModOff</strong> • Package: <code>com.modoff.app</code></div>
+          <div class="meta">Última actualización: 28 de diciembre de 2026</div>
+        </div>
+      </div>
+
+      <p>
+        La privacidad es el pilar central de <strong>ModOff</strong> («la aplicación»). Esta política describe de forma clara y transparente cómo funciona la aplicación y cómo trata la información dentro de tu dispositivo.
+      </p>
+
+      <h2>1. Procesamiento 100% Local y Sin Servidores</h2>
+      <p>ModOff realiza toda su detección <span class="badge">dentro de tu teléfono</span>:</p>
+      <ul>
+        <li><strong>Sin Servidores Propios:</strong> ModOff no tiene servidores externos ni bases de datos en la nube y no envía fuera del teléfono los datos que procesa.</li>
+        <li><strong>Sin Cuentas de Usuario:</strong> No solicitamos registro, nombres, correos electrónicos, números telefónicos ni listas de contactos.</li>
+        <li><strong>Sin Publicidad ni Analítica:</strong> ModOff no incluye anuncios ni SDKs de rastreo o analítica (como Google Analytics, Firebase Analytics o Facebook SDK). Las compras y reseñas usan únicamente las librerías oficiales de Google Play, sujetas a la política de privacidad de Google.</li>
+        <li><strong>Identificadores:</strong> No leemos IMEI, IMSI ni el ID de publicidad (GAID). La versión beta privada usa <code>ANDROID_ID</code> únicamente de forma local para generar el código de prueba del dispositivo.</li>
+      </ul>
+
+      <h2>2. Uso de Permisos y Datos del Dispositivo</h2>
+      <p>Todos los datos se procesan localmente y se guardan en el almacenamiento privado de la app. ModOff <strong>no utiliza el Servicio de Accesibilidad</strong>, ni Administrador de Dispositivos, ni micrófono, cámara o ubicación.</p>
+      <ul>
+        <li><strong>Acceso a Notificaciones (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> Reconoce qué app de audio o video está reproduciendo (título, autor y estado) para poder pausarla al dormirte, y detecta llamadas entrantes para no interrumpirlas. Nunca lee ni responde chats ni graba llamadas.</li>
+        <li><strong>Acceso a Datos de Uso (<code>PACKAGE_USAGE_STATS</code>):</strong> Detecta qué app está en pantalla para identificar inactividad y calcular las estadísticas locales de uso. No lee contenido interno ni historial web.</li>
+        <li><strong>Modificar Ajustes del Sistema (<code>WRITE_SETTINGS</code>):</strong> Reduce temporalmente el tiempo de apagado de pantalla cuando te duermes y restaura tu configuración original al despertar.</li>
+        <li><strong>Aparecer sobre otras Aplicaciones (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Muestra el aviso de 30 segundos antes de suspender y la cortina negra de apagado. En dispositivos Android Go donde el sistema deshabilita esta función, ModOff no la exige.</li>
+        <li><strong>No Molestar (<code>ACCESS_NOTIFICATION_POLICY</code>):</strong> Activa el modo prioritario al dormirte respetando llamadas y alarmas, y restaura tu configuración previa al desbloquear.</li>
+        <li><strong>Actividad en Segundo Plano (Batería):</strong> Evita que el ahorro de batería cierre ModOff durante la noche.</li>
+        <li><strong>Sensores Físicos (Acelerómetro, Giroscopio, Proximidad física y Luz):</strong> Detectan si estás moviendo o usando el teléfono para evitar apagados mientras estás despierto. Solo se registran los sensores físicos disponibles en tu modelo.</li>
+        <li><strong>Lista de Aplicaciones Instaladas:</strong> Consulta únicamente las apps con icono de inicio en tu teléfono para que elijas cuáles vigilar. La lista no se envía a ningún servidor.</li>
+        <li><strong>Audio y Alarmas (<code>MODIFY_AUDIO_SETTINGS</code>):</strong> Atenúa gradualmente el volumen multimedia antes de pausar y lo restaura al despertar, sin cambiar el volumen de timbre ni de alarmas. Para los avisos previos al sueño, lee (sin modificar) el volumen de alarma, el modo del timbre y la hora de la próxima alarma.</li>
+      </ul>
+      <p><strong>Registro de diagnóstico local:</strong> ModOff guarda localmente un historial técnico (hasta 30 días, excluido de copias en la nube) que se borra al desinstalar la app. En la beta privada puedes compartir voluntariamente una copia cifrada con títulos ocultos mediante la app que elijas.</p>
+      <p>Puedes revocar cualquier permiso en cualquier momento desde los Ajustes de Android o desinstalar ModOff inmediatamente.</p>
+
+      <h2>3. Compras y Suscripciones (ModOff Pro)</h2>
+      <p>
+        Las compras o suscripciones de ModOff Pro se procesan de forma segura a través de <code>Google Play Billing Library</code>. ModOff no accede ni almacena tarjetas ni datos financieros; el estado de acceso queda vinculado a tu cuenta de Google Play.
+      </p>
+
+      <h2>4. Marcas e Iconos de Terceros</h2>
+      <p>
+        Los nombres e iconos de otras aplicaciones que aparecen dentro de ModOff se leen directamente de tu propio teléfono solo para que puedas seleccionar qué apps vigilar. Pertenecen a sus respectivos titulares; ModOff no está afiliada ni respaldada por ellos.
+      </p>
+
+      <h2>5. Contacto</h2>
+      <p>
+        Si tienes preguntas sobre esta Política de Privacidad o sobre el funcionamiento de la app, puedes contactar al desarrollador:<br>
+        • <strong>Desarrollador:</strong> Peter Rodríguez (C&amp;P Solutions)<br>
+        • <strong>Correo de contacto:</strong> <code>peter_corp@live.com</code>
+      </p>
+
+      <div class="footer">
+        © 2026 ModOff • Peter Rodríguez. Todos los derechos reservados.
+      </div>
+    </div>
+
+    <!-- ==================== ENGLISH ==================== -->
+    <div id="content-en" class="hidden">
+      <div class="header">
+        <div class="logo-badge">💤</div>
+        <div>
+          <h1>Privacy Policy</h1>
+          <div class="meta"><strong>ModOff</strong> • Package: <code>com.modoff.app</code></div>
+          <div class="meta">Last updated: December 28, 2026</div>
+        </div>
+      </div>
+
+      <p>
+        Privacy is the core principle of <strong>ModOff</strong> ("the app"). This policy explains clearly and transparently how the app works and handles information strictly on your device.
+      </p>
+
+      <h2>1. 100% On-Device &amp; Server-Free Architecture</h2>
+      <p>ModOff performs all detection <span class="badge">locally on your phone</span>:</p>
+      <ul>
+        <li><strong>No External Servers:</strong> ModOff operates no backend servers or cloud databases and never transmits processed data off your device.</li>
+        <li><strong>No User Accounts:</strong> We do not ask for registration, names, email addresses, phone numbers, or contact lists.</li>
+        <li><strong>No Ads or Analytics SDKs:</strong> ModOff contains zero advertising networks or tracking SDKs (such as Google Analytics, Firebase Analytics, or Facebook SDK). Purchases and in-app reviews use official Google Play libraries subject to Google's privacy policy.</li>
+        <li><strong>Device Identifiers:</strong> We never read IMEI, IMSI, or the Google Advertising ID (GAID). Private beta builds use <code>ANDROID_ID</code> locally only to generate a device trial code.</li>
+      </ul>
+
+      <h2>2. Permissions &amp; On-Device Data Usage</h2>
+      <p>All data is processed locally and stored in the app's private storage. ModOff <strong>does not use Accessibility Services</strong>, Device Administrator, microphone, camera, or location.</p>
+      <ul>
+        <li><strong>Notification Access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> Recognizes active media sessions (app, title, playback state) to pause playback when you fall asleep, and detects incoming calls so they are not interrupted. It never reads or replies to chats and never records calls.</li>
+        <li><strong>Usage Data Access (<code>PACKAGE_USAGE_STATS</code>):</strong> Checks which app is currently on screen to detect inactivity and compute local usage statistics. It does not read app content or browsing history.</li>
+        <li><strong>Modify System Settings (<code>WRITE_SETTINGS</code>):</strong> Temporarily shortens the screen timeout when sleep is detected and restores your original setting when you wake up.</li>
+        <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Displays the 30-second pre-sleep warning and blackout screen. On Android Go devices where overlays are disabled by the OS, ModOff does not require this permission.</li>
+        <li><strong>Do Not Disturb (<code>ACCESS_NOTIFICATION_POLICY</code>):</strong> Enables priority Do Not Disturb while allowing calls and alarms, and restores your previous setting upon unlock.</li>
+        <li><strong>Background Battery Exemption:</strong> Prevents aggressive battery savers from stopping ModOff overnight.</li>
+        <li><strong>Device Sensors (Accelerometer, Gyroscope, Physical Proximity, Light):</strong> Detect physical movement or hand gestures so ModOff does not turn off while you are awake. Only physical sensors present on your device are registered.</li>
+        <li><strong>Installed Launcher Apps:</strong> Queries launcher apps locally so you can choose which media apps to monitor. This list is never sent off your device.</li>
+        <li><strong>Audio &amp; Alarms (<code>MODIFY_AUDIO_SETTINGS</code>):</strong> Gradually lowers media volume before pausing and restores it when you wake up, without modifying ringer or alarm volume. For pre-sleep reminders, it reads (without changing) alarm volume, ringer mode, and next alarm time.</li>
+      </ul>
+      <p><strong>Local diagnostic log:</strong> ModOff stores a local technical history (up to 30 days, excluded from cloud backups) that is deleted upon uninstallation. In private beta, you may optionally share an encrypted copy with media titles redacted via the app of your choice.</p>
+      <p>You may revoke any permission at any time in Android Settings or uninstall ModOff immediately.</p>
+
+      <h2>3. In-App Purchases &amp; Subscriptions (ModOff Pro)</h2>
+      <p>
+        ModOff Pro purchases or subscriptions are securely processed through <code>Google Play Billing Library</code>. ModOff never accesses or stores payment card or financial information; entitlements are managed by your Google Play account.
+      </p>
+
+      <h2>4. Third-Party Trademarks &amp; Icons</h2>
+      <p>
+        Names and icons of other installed apps displayed inside ModOff are read directly from your device solely so you can select which apps to monitor. They remain the property of their respective owners; ModOff is not affiliated with or endorsed by them.
+      </p>
+
+      <h2>5. Contact</h2>
+      <p>
+        If you have any questions about this Privacy Policy or the app, please contact the developer:<br>
+        • <strong>Developer:</strong> Peter Rodríguez (C&amp;P Solutions)<br>
+        • <strong>Contact email:</strong> <code>peter_corp@live.com</code>
+      </p>
+
+      <div class="footer">
+        © 2026 ModOff • Peter Rodríguez. All rights reserved.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      var isEn = lang === 'en';
+      document.getElementById('content-es').classList.toggle('hidden', isEn);
+      document.getElementById('content-en').classList.toggle('hidden', !isEn);
+      document.getElementById('btn-es').classList.toggle('active', !isEn);
+      document.getElementById('btn-en').classList.toggle('active', isEn);
+      document.documentElement.lang = isEn ? 'en' : 'es';
+    }
+    if (navigator.language && !navigator.language.toLowerCase().startsWith('es')) {
+      setLang('en');
+    }
+  </script>
+</body>
+</html>
