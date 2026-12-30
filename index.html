@@ -205,6 +205,26 @@
       background: rgba(255, 255, 255, 0.07);
       border-color: rgba(255, 255, 255, 0.24);
     }
+    .btn-play {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--emerald);
+      border-color: rgba(52, 211, 153, 0.42);
+    }
+    .btn-play:hover {
+      background: rgba(52, 211, 153, 0.22);
+      border-color: rgba(52, 211, 153, 0.68);
+    }
+    .beta-hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: -18px;
+      margin-bottom: 24px;
+      max-width: 540px;
+      line-height: 1.5;
+    }
+    .beta-hint strong {
+      color: var(--text-soft);
+    }
     .btn-ghost {
       background: transparent;
       color: var(--accent);
@@ -1263,15 +1283,24 @@
             ModOff detecta cuando te quedas dormido viendo videos, escuchando música o revisando redes sociales. Baja el volumen poco a poco, pausa la reproducción, apaga la pantalla y deja todo restaurado para cuando despiertes.
           </p>
           <div class="cta-row">
-            <a href="#planes" onclick="showPlans(); return false;" class="btn btn-primary">
+            <a href="https://groups.google.com/g/modoff-testers" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span data-es="1. Unirse al grupo de testers" data-en="1. Join testers group">1. Unirse al grupo de testers</span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.modoff.app" target="_blank" rel="noopener noreferrer" class="btn btn-play">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3.868v16.264c0 .78.854 1.258 1.52.852l13.553-8.132a1 1 0 0 0 0-1.704L6.52 3.016A1 1 0 0 0 5 3.868z"/></svg>
-              <span data-es="Próximamente en Google Play" data-en="Coming soon on Google Play">Próximamente en Google Play</span>
+              <span data-es="2. Descargar en Google Play" data-en="2. Download on Google Play">2. Descargar en Google Play</span>
             </a>
             <button type="button" onclick="openConfigPlayer()" class="btn btn-secondary">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
-              <span data-es="Ver demo real (7 pasos)" data-en="Watch real walkthrough (7 steps)">Ver demo real (7 pasos)</span>
+              <span data-es="Ver demo (7 pasos)" data-en="Watch demo (7 steps)">Ver demo (7 pasos)</span>
             </button>
           </div>
+          <p class="beta-hint"
+             data-es="Acceso anticipado en Google Play: primero únete al grupo con tu misma cuenta de Google Play y luego toca «Descargar en Google Play»."
+             data-en="Google Play Early Access: first join the Google Group using your Google Play account, then tap «Download on Google Play».">
+            Acceso anticipado en Google Play: primero únete al grupo con tu misma cuenta de Google Play y luego toca «Descargar en Google Play».
+          </p>
 
           <div class="hero-proof">
             <div class="proof-item">
@@ -1574,15 +1603,15 @@
       <section style="padding-top:24px;">
         <div class="final-cta">
           <div>
-            <h2 data-es="Descansa sin preocuparte por tu teléfono" data-en="Rest without worrying about your phone">Descansa sin preocuparte por tu teléfono</h2>
-            <p data-es="Empieza gratis sin anuncios ni cuentas, y revisa los planes y tutoriales paso a paso cuando quieras."
-               data-en="Start free with zero ads or accounts, and explore plans and step-by-step walkthroughs anytime.">
-              Empieza gratis sin anuncios ni cuentas, y revisa los planes y tutoriales paso a paso cuando quieras.
+            <h2 data-es="Prueba ModOff hoy en acceso anticipado" data-en="Try ModOff today in Early Access">Prueba ModOff hoy en acceso anticipado</h2>
+            <p data-es="Únete primero al grupo de testers con tu cuenta de Google y luego descárgalo directamente desde Google Play, sin anuncios ni cuentas."
+               data-en="Join the testers group first with your Google account, then download directly from Google Play — zero ads, no sign-up.">
+              Únete primero al grupo de testers con tu cuenta de Google y luego descárgalo directamente desde Google Play, sin anuncios ni cuentas.
             </p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:12px;">
-            <a href="#planes" onclick="showPlans(); return false;" class="btn btn-primary" data-es="Comparar Gratis vs Pro" data-en="Compare Free vs Pro">Comparar Gratis vs Pro</a>
-            <a href="#tutoriales" onclick="showTutorials(); return false;" class="btn btn-secondary" data-es="Ver tutoriales" data-en="View tutorials">Ver tutoriales</a>
+            <a href="https://groups.google.com/g/modoff-testers" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-es="1. Unirse al grupo de testers" data-en="1. Join testers group">1. Unirse al grupo de testers</a>
+            <a href="https://play.google.com/store/apps/details?id=com.modoff.app" target="_blank" rel="noopener noreferrer" class="btn btn-play" data-es="2. Descargar en Google Play" data-en="2. Download on Google Play">2. Descargar en Google Play</a>
           </div>
         </div>
       </section>
