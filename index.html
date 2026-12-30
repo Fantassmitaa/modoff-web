@@ -5,7 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="ModOff pausa y apaga tu teléfono automáticamente cuando te quedas dormido viendo videos, escuchando música o revisando redes sociales. 100% local y sin anuncios.">
-  <title>ModOff — Tu asistente de sueño</title>
+  <meta name="keywords" content="ModOff, asistente de sueño Android, apagar pantalla al dormir, pausar TikTok al dormir, temporizador de sueño automático, dormir viendo YouTube, ahorrar batería noche, sin anuncios">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://modoff.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://modoff.app/">
+  <meta property="og:title" content="ModOff · Si tú te duermes, tu teléfono también">
+  <meta property="og:description" content="Asistente de sueño para Android 100% local y sin anuncios. Detecta cuando te duermes viendo TikTok, YouTube o Spotify, baja el volumen, pausa y apaga tu pantalla solo.">
+  <meta property="og:image" content="https://modoff.app/assets/icon.png">
+  <meta property="og:locale" content="es_PE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ModOff · Tu asistente de sueño para Android">
+  <meta name="twitter:description" content="Pausa tus videos y apaga tu pantalla automáticamente cuando te quedas dormido. 100% local, sin servidores ni anuncios.">
+  <meta name="twitter:image" content="https://modoff.app/assets/icon.png">
+  <title>ModOff · Tu asistente de sueño</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ModOff: Asistente Nocturno",
+    "operatingSystem": "ANDROID",
+    "applicationCategory": "UtilitiesApplication",
+    "url": "https://modoff.app/",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.modoff.app",
+    "description": "ModOff detecta cuando te quedas dormido viendo videos, escuchando música o revisando redes sociales. Atenúa el volumen, pausa la reproducción y apaga la pantalla automáticamente. 100% local y sin anuncios.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "C&P Solutions"
+    }
+  }
+  </script>
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1348,7 +1382,7 @@
               <span class="spotlight-chip" data-es="Pantalla encendida y apagada" data-en="Screen on &amp; screen off">Pantalla encendida y apagada</span>
             </div>
             <div class="spotlight-shot">
-              <img src="assets/tut_config/f04.png"
+              <img src="assets/shot_funciones.png"
                    alt="Selección de apps protegidas y detección de inactividad en ModOff"
                    loading="lazy"
                    width="1080"
@@ -1666,7 +1700,7 @@
         </div>
         <div class="card">
           <div class="video-thumb" onclick="openConfigPlayer()" role="button" tabindex="0" aria-label="Reproducir tutorial de horarios, siestas y apps">
-            <img src="assets/tut_config/f01.png" alt="Configuración de horarios y apps" loading="lazy" width="1080" height="2174">
+            <img src="assets/shot_horario.png" alt="Configuración de horarios y apps" loading="lazy" width="1080" height="2174">
             <div class="video-thumb-overlay">
               <div class="play-circle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l11-7z"/></svg></div>
               <span style="font-size:12px;font-weight:700;" data-es="Ver tutorial (7 pasos)" data-en="Watch walkthrough (7 steps)">Ver tutorial (7 pasos)</span>
@@ -1742,7 +1776,7 @@
       <div class="policy-card">
         <div id="policy-es">
           <div class="policy-heading">Política de Privacidad</div>
-          <p style="font-size:14px;margin-bottom:22px;"><strong>ModOff</strong> • Package: <code>com.modoff.app</code> • Última actualización: 28 de diciembre de 2026</p>
+          <p style="font-size:14px;margin-bottom:22px;"><strong>ModOff</strong> • Package: <code>com.modoff.app</code> • Última actualización: 30 de diciembre de 2026</p>
           <p>La privacidad es el pilar central de <strong>ModOff</strong> («la aplicación»). Esta política describe de forma clara y transparente cómo funciona la aplicación y cómo trata la información dentro de tu dispositivo.</p>
 
           <h2>1. Procesamiento 100 % Local y Sin Servidores</h2>
@@ -1765,6 +1799,7 @@
             <li><strong>Sensores Físicos (Acelerómetro, Giroscopio, Proximidad física y Luz):</strong> Detectan si estás moviendo o usando el teléfono para evitar apagados mientras estás despierto. Solo se registran los sensores físicos disponibles en tu modelo.</li>
             <li><strong>Lista de Aplicaciones Instaladas:</strong> Consulta únicamente las apps con icono de inicio en tu teléfono para que elijas cuáles vigilar. La lista no se envía a ningún servidor.</li>
             <li><strong>Audio y Alarmas (<code>MODIFY_AUDIO_SETTINGS</code>):</strong> Atenúa gradualmente el volumen multimedia antes de pausar y lo restaura al despertar, sin cambiar el volumen de timbre ni de alarmas. Para los avisos previos al sueño, lee (sin modificar) el volumen de alarma, el modo del timbre y la hora de la próxima alarma.</li>
+            <li><strong>Acceso a Red, Estado de Red y Licencias de Google Play (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>BILLING</code> / <code>CHECK_LICENSE</code>):</strong> ModOff no utiliza estos permisos para conectarse a servidores propios ni enviar datos del usuario. Son añadidos automáticamente por las librerías oficiales de Google y AndroidX (<code>Google Play Billing</code> para compras, <code>Google Play In-App Review</code> y <code>AndroidX WorkManager</code> para tareas locales programadas) y por el sistema de distribución de Google Play.</li>
           </ul>
           <p><strong>Registro de diagnóstico local:</strong> ModOff guarda localmente un historial técnico (hasta 30 días, excluido de copias en la nube) que se borra al desinstalar la app. En la beta privada puedes compartir voluntariamente una copia cifrada con títulos ocultos mediante la app que elijas.</p>
           <p>Puedes revocar cualquier permiso en cualquier momento desde los Ajustes de Android o desinstalar ModOff inmediatamente.</p>
@@ -1784,7 +1819,7 @@
 
         <div id="policy-en" class="hidden">
           <div class="policy-heading">Privacy Policy</div>
-          <p style="font-size:14px;margin-bottom:22px;"><strong>ModOff</strong> • Package: <code>com.modoff.app</code> • Last updated: December 28, 2026</p>
+          <p style="font-size:14px;margin-bottom:22px;"><strong>ModOff</strong> • Package: <code>com.modoff.app</code> • Last updated: December 30, 2026</p>
           <p>Privacy is the core principle of <strong>ModOff</strong> ("the app"). This policy explains clearly and transparently how the app works and handles information strictly on your device.</p>
 
           <h2>1. 100% On-Device &amp; Server-Free Architecture</h2>
@@ -1807,6 +1842,7 @@
             <li><strong>Device Sensors (Accelerometer, Gyroscope, Physical Proximity, Light):</strong> Detect physical movement or hand gestures so ModOff does not turn off while you are awake. Only physical sensors present on your device are registered.</li>
             <li><strong>Installed Launcher Apps:</strong> Queries launcher apps locally so you can choose which media apps to monitor. This list is never sent off your device.</li>
             <li><strong>Audio &amp; Alarms (<code>MODIFY_AUDIO_SETTINGS</code>):</strong> Gradually lowers media volume before pausing and restores it when you wake up, without modifying ringer or alarm volume. For pre-sleep reminders, it reads (without changing) alarm volume, ringer mode, and next alarm time.</li>
+            <li><strong>Network Access, Network State &amp; Google Play Licensing (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>BILLING</code> / <code>CHECK_LICENSE</code>):</strong> ModOff does not use these permissions to connect to any servers of its own or transmit user data. They are automatically included by official Google and AndroidX libraries (<code>Google Play Billing</code> for purchases, <code>Google Play In-App Review</code>, and <code>AndroidX WorkManager</code> for local scheduled tasks) and by Google Play's standard distribution and licensing checks.</li>
           </ul>
           <p><strong>Local diagnostic log:</strong> ModOff stores a local technical history (up to 30 days, excluded from cloud backups) that is deleted upon uninstallation. In private beta, you may optionally share an encrypted copy with media titles redacted via the app of your choice.</p>
           <p>You may revoke any permission at any time in Android Settings or uninstall ModOff immediately.</p>
@@ -1904,8 +1940,8 @@
   <script>
     var heroScreens = [
       { src: 'assets/hero_panel.png', altEs: 'Pantalla principal de ModOff en Android', altEn: 'ModOff main dashboard on Android' },
-      { src: 'assets/tut_config/f01.png', altEs: 'Configuración de horario nocturno en ModOff', altEn: 'ModOff night schedule settings' },
-      { src: 'assets/tut_config/f04.png', altEs: 'Apps protegidas y detección de inactividad en ModOff', altEn: 'Protected apps and inactivity detection in ModOff' }
+      { src: 'assets/shot_horario.png', altEs: 'Configuración de horario nocturno en ModOff', altEn: 'ModOff night schedule settings' },
+      { src: 'assets/shot_funciones.png', altEs: 'Apps protegidas y detección de inactividad en ModOff', altEn: 'Protected apps and inactivity detection in ModOff' }
     ];
     var currentHeroScreen = 0;
 
@@ -2017,11 +2053,11 @@
       { img: 'tut_oppo_p4_04.png', step: 3, x: null, y: null, es: "Listo. ModOff queda 100 % configurado.", en: "Done. ModOff is 100% ready." }
     ];
     var configFrames = [
-      { img: 'assets/tut_config/f00.png', step: 0, x: 800/1080, y: (1546-96)/2174, es: "Noche • 1. Toca 'Ajustar' en Horario Nocturno.", en: "Night • 1. Tap 'Adjust' on Night Schedule." },
-      { img: 'assets/tut_config/f01.png', step: 0, x: 540/1080, y: (1681-96)/2174, es: "Noche • 2. Elige horas, días (L M M J V S D), minutos y toca 'Guardar'.", en: "Night • 2. Set hours, days, inactivity minutes, and tap 'Save'." },
-      { img: 'assets/tut_config/f02.png', step: 1, x: 800/1080, y: (1864-96)/2174, es: "Siestas • 3. Toca 'Ajustar' en Siestita 1 (Pro).", en: "Naps • 3. Tap 'Adjust' on Nap 1 (Pro)." },
-      { img: 'assets/tut_config/f03.png', step: 1, x: 540/1080, y: (1669-96)/2174, es: "Siestas • 4. Ajusta tu siesta (máx. 3 h) y toca 'Guardar'.", en: "Naps • 4. Set your nap window (max 3h) and tap 'Save'." },
-      { img: 'assets/tut_config/f04.png', step: 2, x: 926/1080, y: (561-96)/2174, es: "Apps • 5. Toca tus apps para vigilarlas o pulsa 'Añadir' para sumar otra.", en: "Apps • 5. Tap apps to monitor them or press 'Add' for more." },
+      { img: 'assets/tut_config/f00.png', step: 0, x: 800/1080, y: (828-96)/2174, es: "Noche • 1. Toca 'Ajustar' en Horario Nocturno.", en: "Night • 1. Tap 'Adjust' on Night Schedule." },
+      { img: 'assets/tut_config/f01.png', step: 0, x: 540/1080, y: (1626-96)/2174, es: "Noche • 2. Elige horas, días (L M M J V S D), minutos y toca 'Guardar'.", en: "Night • 2. Set hours, days, inactivity minutes, and tap 'Save'." },
+      { img: 'assets/tut_config/f02.png', step: 1, x: 800/1080, y: (1106-96)/2174, es: "Siestas • 3. Toca 'Ajustar' en Siestita 1 (Pro).", en: "Naps • 3. Tap 'Adjust' on Nap 1 (Pro)." },
+      { img: 'assets/tut_config/f03.png', step: 1, x: 540/1080, y: (1636-96)/2174, es: "Siestas • 4. Ajusta tu siesta (máx. 3 h) y toca 'Guardar'.", en: "Naps • 4. Set your nap window (max 3h) and tap 'Save'." },
+      { img: 'assets/tut_config/f04.png', step: 2, x: 927/1080, y: (510-96)/2174, es: "Apps • 5. Toca tus apps para vigilarlas o pulsa 'Añadir' para sumar otra.", en: "Apps • 5. Tap apps to monitor them or press 'Add' for more." },
       { img: 'assets/tut_config/f05.png', step: 2, x: null, y: null, es: "Apps • 6. Busca cualquier app instalada en tu teléfono.", en: "Apps • 6. Search any app installed on your phone." },
       { img: 'assets/tut_config/f06.png', step: 2, x: null, y: null, es: "Listo. ModOff queda configurado a tu medida.", en: "Done. ModOff is tailored to your routine." }
     ];
@@ -2199,18 +2235,18 @@
         soonEn: 'Samsung tutorial coming soon'
       },
       xiaomi: {
-        titleEs: '2. Gestión de permisos (Xiaomi)',
-        titleEn: '2. Permission setup (Xiaomi)',
-        descEs: 'Guía para Xiaomi / Redmi (HyperOS / MIUI): Inicio automático, Sin restricciones y candado en recientes.',
-        descEn: 'Guide for Xiaomi / Redmi (HyperOS / MIUI): Autostart, No restrictions, and locking in Recents.',
+        titleEs: '2. Gestión de permisos (Xiaomi / Redmi)',
+        titleEn: '2. Permission setup (Xiaomi / Redmi)',
+        descEs: 'Guía para Xiaomi / Redmi (HyperOS / MIUI): Batería en Sin restricciones, Otros permisos → Ventanas emergentes (y en segundo plano) e Inicio automático si aparece en tu modelo. Los carteles rojos de 10 s de MIUI son avisos estándar del sistema.',
+        descEn: 'Guide for Xiaomi / Redmi (HyperOS / MIUI): Battery set to No restrictions, Other permissions → Pop-up windows (and in background), plus Autostart if shown on your model. MIUI 10-second red alerts are standard Android warnings.',
         soonEs: 'Tutorial Xiaomi próximamente',
         soonEn: 'Xiaomi tutorial coming soon'
       },
       other: {
-        titleEs: '2. Gestión de permisos (ZTE / Otros)',
-        titleEn: '2. Permission setup (ZTE / Other)',
-        descEs: 'Guía para ZTE, Motorola, Pixel y Android Go (sin exigir superposición donde Android Go la deshabilita).',
-        descEn: 'Guide for ZTE, Motorola, Pixel, and Android Go (without requiring overlay where Android Go disables it).',
+        titleEs: '2. Gestión de permisos (Honor / ZTE / Otros)',
+        titleEn: '2. Permission setup (Honor / ZTE / Other)',
+        descEs: 'Guía para Honor (MagicOS), ZTE, Motorola, Pixel y Android Go: acceso directo al interruptor de Superposición y batería sin restricciones (sin exigir superposición donde Android Go la deshabilita).',
+        descEn: 'Guide for Honor (MagicOS), ZTE, Motorola, Pixel, and Android Go: direct link to the Overlay switch and unrestricted battery (without requiring overlay where Android Go disables it).',
         soonEs: 'Tutorial Android estándar próximamente',
         soonEn: 'Standard Android tutorial coming soon'
       }
@@ -2242,8 +2278,8 @@
       document.getElementById('policy-en').classList.toggle('hidden', !isEn);
       document.documentElement.lang = isEn ? 'en' : 'es';
       document.title = isEn
-        ? 'ModOff — Your sleep assistant'
-        : 'ModOff — Tu asistente de sueño';
+        ? 'ModOff · Your sleep assistant'
+        : 'ModOff · Tu asistente de sueño';
       document.querySelectorAll('[data-es][data-en]').forEach(function (el) {
         el.textContent = isEn ? el.getAttribute('data-en') : el.getAttribute('data-es');
       });
