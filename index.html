@@ -1035,7 +1035,7 @@
     }
     .tut-tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
       gap: 6px;
     }
     .tut-tab {
@@ -1878,10 +1878,12 @@
       </div>
       <div class="tut-side">
         <div class="tut-tabs">
-          <button type="button" class="tut-tab active" id="tut-tab-0" onclick="jumpOppoStep(0)" data-es="Paso 1" data-en="Step 1">Paso 1</button>
-          <button type="button" class="tut-tab" id="tut-tab-1" onclick="jumpOppoStep(11)" data-es="Paso 2" data-en="Step 2">Paso 2</button>
-          <button type="button" class="tut-tab" id="tut-tab-2" onclick="jumpOppoStep(15)" data-es="Paso 3" data-en="Step 3">Paso 3</button>
-          <button type="button" class="tut-tab" id="tut-tab-3" onclick="jumpOppoStep(19)" data-es="Paso 4" data-en="Step 4">Paso 4</button>
+          <button type="button" class="tut-tab active" id="tut-tab-0" onclick="jumpOppoStep(0)">1. Protección</button>
+          <button type="button" class="tut-tab" id="tut-tab-1" onclick="jumpOppoStep(11)">2. Pantalla</button>
+          <button type="button" class="tut-tab" id="tut-tab-2" onclick="jumpOppoStep(15)">3. Uso</button>
+          <button type="button" class="tut-tab" id="tut-tab-3" onclick="jumpOppoStep(19)">4. Notificaciones</button>
+          <button type="button" class="tut-tab hidden" id="tut-tab-4">5. Autoencendido</button>
+          <button type="button" class="tut-tab hidden" id="tut-tab-5">6. Notificaciones</button>
         </div>
         <div id="tut-caption" class="tut-caption"></div>
         <div class="tut-progress"><div id="tut-progress-fill" class="tut-progress-fill" style="width:4%;"></div></div>
@@ -2027,30 +2029,30 @@
 
     var currentLang = 'es';
     var oppoFrames = [
-      { img: 'tut_oppo_p1_00.png', step: 0, x: 540/1080, y: (1682-96)/2174, es: "Paso 1 • 1. Toca 'Abrir Ajustes de ModOff'.", en: "Step 1 • 1. Tap 'Open ModOff Settings'." },
-      { img: 'tut_oppo_p1_01.png', step: 0, x: 948/1080, y: (2008-96)/2174, es: "Paso 1 • 2. Apaga 'Gestionar la aplicación si no se usa'.", en: "Step 1 • 2. Turn off 'Manage app if unused'." },
-      { img: 'tut_oppo_p1_02.png', step: 0, x: 381/1080, y: (2130-96)/2174, es: "Paso 1 • 3. Toca 'Aparecer sobre otras aplicaciones'.", en: "Step 1 • 3. Tap 'Display over other apps'." },
-      { img: 'tut_oppo_p1_03.png', step: 0, x: 948/1080, y: (734-96)/2174, es: "Paso 1 • 4. Activa el interruptor.", en: "Step 1 • 4. Enable the switch." },
-      { img: 'tut_oppo_p1_04.png', step: 0, x: 71/1080, y: (173-96)/2174, es: "Paso 1 • 5. Vuelve con la flecha ←.", en: "Step 1 • 5. Go back with ←." },
-      { img: 'tut_oppo_p1_05.png', step: 0, x: 214/1080, y: (1251-96)/2174, es: "Paso 1 • 6. Toca 'Uso de batería'.", en: "Step 1 • 6. Tap 'Battery usage'." },
-      { img: 'tut_oppo_p1_06.png', step: 0, x: 966/1080, y: (498-96)/2174, es: "Paso 1 • 7. Elige 'Permitir actividad en segundo plano'.", en: "Step 1 • 7. Choose 'Allow background activity'." },
-      { img: 'tut_oppo_p1_07.png', step: 0, x: 770/1080, y: (2152-96)/2174, es: "Paso 1 • 8. Confirma con 'Permitir'.", en: "Step 1 • 8. Confirm 'Allow'." },
-      { img: 'tut_oppo_p1_08.png', step: 0, x: 71/1080, y: (173-96)/2174, es: "Paso 1 • 9. Vuelve con la flecha ←.", en: "Step 1 • 9. Go back with ←." },
-      { img: 'tut_oppo_p1_09.png', step: 0, x: 71/1080, y: (173-96)/2174, es: "Paso 1 • 10. Otra vez ← para volver a ModOff.", en: "Step 1 • 10. Tap ← again to return to ModOff." },
-      { img: 'tut_oppo_p1_10.png', step: 0, x: null, y: null, es: "Paso 1 listo.", en: "Step 1 complete." },
-      { img: 'tut_oppo_p2_00.png', step: 1, x: 540/1080, y: (1562-96)/2174, es: "Paso 2 • 1. Toca 'Permitir control de pantalla'.", en: "Step 2 • 1. Tap 'Allow Screen Sleep Settings'." },
-      { img: 'tut_oppo_p2_01.png', step: 1, x: 948/1080, y: (734-96)/2174, es: "Paso 2 • 2. Activa 'Permitir modificar ajustes del sistema'.", en: "Step 2 • 2. Enable 'Allow modifying system settings'." },
-      { img: 'tut_oppo_p2_02.png', step: 1, x: 71/1080, y: (173-96)/2174, es: "Paso 2 • 3. Vuelve con la flecha ←.", en: "Step 2 • 3. Go back with ←." },
-      { img: 'tut_oppo_p2_03.png', step: 1, x: null, y: null, es: "Paso 2 listo.", en: "Step 2 complete." },
-      { img: 'tut_oppo_p3_00.png', step: 2, x: 540/1080, y: (1562-96)/2174, es: "Paso 3 • 1. Toca 'Permitir acceso de uso'.", en: "Step 3 • 1. Tap 'Enable Usage Access'." },
-      { img: 'tut_oppo_p3_01.png', step: 2, x: 948/1080, y: (734-96)/2174, es: "Paso 3 • 2. Activa 'Dar acceso a datos de uso'.", en: "Step 3 • 2. Enable 'Permit usage access'." },
-      { img: 'tut_oppo_p3_02.png', step: 2, x: 71/1080, y: (173-96)/2174, es: "Paso 3 • 3. Vuelve con la flecha ←.", en: "Step 3 • 3. Go back with ←." },
-      { img: 'tut_oppo_p3_03.png', step: 2, x: null, y: null, es: "Paso 3 listo.", en: "Step 3 complete." },
-      { img: 'tut_oppo_p4_00.png', step: 3, x: 540/1080, y: (1534-96)/2174, es: "Paso 4 • 1. Toca 'Permitir acceso a notificaciones'.", en: "Step 4 • 1. Tap 'Allow notification access'." },
-      { img: 'tut_oppo_p4_01.png', step: 3, x: 948/1080, y: (734-96)/2174, es: "Paso 4 • 2. Activa 'Permitir acceso a las notificaciones'.", en: "Step 4 • 2. Enable 'Allow notification access'." },
-      { img: 'tut_oppo_p4_02.png', step: 3, x: 770/1080, y: (2152-96)/2174, es: "Paso 4 • 3. Confirma con 'Permitir'.", en: "Step 4 • 3. Confirm 'Allow'." },
-      { img: 'tut_oppo_p4_03.png', step: 3, x: 71/1080, y: (173-96)/2174, es: "Paso 4 • 4. Vuelve con la flecha ←.", en: "Step 4 • 4. Go back with ←." },
-      { img: 'tut_oppo_p4_04.png', step: 3, x: null, y: null, es: "Listo. ModOff queda 100 % configurado.", en: "Done. ModOff is 100% ready." }
+      { img: 'tut_oppo_p1_00.png', step: 0, x: 0.500, y: 0.644, es: "Paso 1 • 1. Toca 'Abrir Ajustes de ModOff'.", en: "Step 1 • 1. Tap 'Open ModOff Settings'." },
+      { img: 'tut_oppo_p1_01.png', step: 0, x: 0.878, y: 0.879, es: "Paso 1 • 2. Desactiva 'Gestionar la aplicación si no se usa'.", en: "Step 1 • 2. Turn off 'Manage app if unused'." },
+      { img: 'tut_oppo_p1_02.png', step: 0, x: 0.353, y: 0.936, es: "Paso 1 • 3. Toca 'Aparecer sobre otras aplicaciones'.", en: "Step 1 • 3. Tap 'Display over other apps'." },
+      { img: 'tut_oppo_p1_03.png', step: 0, x: 0.878, y: 0.293, es: "Paso 1 • 4. Activa el interruptor.", en: "Step 1 • 4. Enable the switch." },
+      { img: 'tut_oppo_p1_04.png', step: 0, x: 0.066, y: 0.035, es: "Paso 1 • 5. Vuelve atrás con la flecha ←.", en: "Step 1 • 5. Go back with ←." },
+      { img: 'tut_oppo_p1_05.png', step: 0, x: 0.198, y: 0.531, es: "Paso 1 • 6. Toca 'Uso de batería'.", en: "Step 1 • 6. Tap 'Battery usage'." },
+      { img: 'tut_oppo_p1_06.png', step: 0, x: 0.894, y: 0.185, es: "Paso 1 • 7. Elige 'Permitir actividad en segundo plano'.", en: "Step 1 • 7. Choose 'Allow background activity'." },
+      { img: 'tut_oppo_p1_07.png', step: 0, x: 0.713, y: 0.946, es: "Paso 1 • 8. Confirma tocando 'Permitir'.", en: "Step 1 • 8. Confirm by tapping 'Allow'." },
+      { img: 'tut_oppo_p1_08.png', step: 0, x: 0.066, y: 0.035, es: "Paso 1 • 9. Vuelve atrás con la flecha ←.", en: "Step 1 • 9. Go back with ←." },
+      { img: 'tut_oppo_p1_09.png', step: 0, x: 0.066, y: 0.035, es: "Paso 1 • 10. Vuelve atrás con ← hasta ModOff.", en: "Step 1 • 10. Go back with ← to ModOff." },
+      { img: 'tut_oppo_p1_10.png', step: 0, x: null, y: null, es: "Paso 1 • ✅ Listo: la tarjeta desaparece.", en: "Step 1 • ✅ Done: card dismissed." },
+      { img: 'tut_oppo_p2_00.png', step: 1, x: 0.500, y: 0.627, es: "Paso 2 • 1. Toca 'Permitir control de pantalla'.", en: "Step 2 • 1. Tap 'Allow screen control'." },
+      { img: 'tut_oppo_p2_01.png', step: 1, x: 0.878, y: 0.293, es: "Paso 2 • 2. Activa 'Permitir modificar los ajustes del sistema'.", en: "Step 2 • 2. Enable 'Allow modifying system settings'." },
+      { img: 'tut_oppo_p2_02.png', step: 1, x: 0.066, y: 0.035, es: "Paso 2 • 3. Vuelve atrás con la flecha ←.", en: "Step 2 • 3. Go back with ←." },
+      { img: 'tut_oppo_p2_03.png', step: 1, x: null, y: null, es: "Paso 2 • ✅ Listo: la tarjeta desaparece.", en: "Step 2 • ✅ Done: card dismissed." },
+      { img: 'tut_oppo_p3_00.png', step: 2, x: 0.500, y: 0.669, es: "Paso 3 • 1. Toca 'Permitir acceso de uso'.", en: "Step 3 • 1. Tap 'Allow usage access'." },
+      { img: 'tut_oppo_p3_01.png', step: 2, x: 0.878, y: 0.293, es: "Paso 3 • 2. Activa 'Dar acceso a datos de uso de aplicaciones'.", en: "Step 3 • 2. Enable 'Permit usage access'." },
+      { img: 'tut_oppo_p3_02.png', step: 2, x: 0.066, y: 0.035, es: "Paso 3 • 3. Vuelve atrás con la flecha ←.", en: "Step 3 • 3. Go back with ←." },
+      { img: 'tut_oppo_p3_03.png', step: 2, x: null, y: null, es: "Paso 3 • ✅ Listo: la tarjeta desaparece.", en: "Step 3 • ✅ Done: card dismissed." },
+      { img: 'tut_oppo_p4_00.png', step: 3, x: 0.500, y: 0.667, es: "Paso 4 • 1. Toca 'Permitir acceso a notificaciones'.", en: "Step 4 • 1. Tap 'Allow notification access'." },
+      { img: 'tut_oppo_p4_01.png', step: 3, x: 0.878, y: 0.293, es: "Paso 4 • 2. Activa 'Permitir acceso a las notificaciones'.", en: "Step 4 • 2. Enable 'Allow notification access'." },
+      { img: 'tut_oppo_p4_02.png', step: 3, x: 0.713, y: 0.946, es: "Paso 4 • 3. Confirma tocando 'Permitir'.", en: "Step 4 • 3. Confirm by tapping 'Allow'." },
+      { img: 'tut_oppo_p4_03.png', step: 3, x: 0.066, y: 0.035, es: "Paso 4 • 4. Vuelve atrás con la flecha ←.", en: "Step 4 • 4. Go back with ←." },
+      { img: 'tut_oppo_p4_04.png', step: 3, x: null, y: null, es: "✅ Listo: ModOff ya no pide más permisos.", en: "✅ Done: ModOff requires no more permissions." }
     ];
     var configFrames = [
       { img: 'assets/tut_config/f00.png', step: 0, x: 800/1080, y: (828-96)/2174, es: "Noche • 1. Toca 'Ajustar' en Horario Nocturno.", en: "Night • 1. Tap 'Adjust' on Night Schedule." },
@@ -2062,54 +2064,60 @@
       { img: 'assets/tut_config/f06.png', step: 2, x: null, y: null, es: "Listo. ModOff queda configurado a tu medida.", en: "Done. ModOff is tailored to your routine." }
     ];
     var xiaomiFrames = [
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p1_card.png', step: 0, x: 0.50, y: 0.65, es: "Paso 1 • Toca 'Activar Superposición'.", en: "Step 1 • Tap 'Enable Overlay'." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p1_00.png', step: 0, x: null, y: null, es: "Paso 1 • En 'Mostrar sobre otras apps', desliza hacia abajo.", en: "Step 1 • In 'Display over other apps', scroll down." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p1_01.png', step: 0, x: 0.35, y: 0.72, es: "Paso 1 • Toca 'ModOff' en la lista.", en: "Step 1 • Tap 'ModOff' in the list." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p1_02.png', step: 0, x: 0.85, y: 0.25, es: "Paso 1 • Activa 'Permitir mostrar sobre otras apps' y vuelve ←.", en: "Step 1 • Enable 'Allow display over other apps' and go back ←." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p2_00.png', step: 0, x: 0.85, y: 0.29, es: "Paso 2 • Activa 'Permitir cambios en la configuración del sistema' y vuelve ←.", en: "Step 2 • Enable 'Allow modifying system settings' and go back ←." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p3_card.png', step: 1, x: 0.50, y: 0.72, es: "Paso 3 • Toca 'Permitir acceso de uso'.", en: "Step 3 • Tap 'Allow usage access'." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p3_00.png', step: 1, x: 0.86, y: 0.22, es: "Paso 3 • Activa 'Permitir acceso a los datos de uso'.", en: "Step 3 • Turn ON 'Permit usage access'." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p3_01.png', step: 1, x: 0.14, y: 0.88, es: "Paso 3 • Xiaomi muestra su aviso estándar de 10 s: marca la casilla.", en: "Step 3 • Xiaomi shows its standard 10s prompt: check the box." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p3_02.png', step: 1, x: 0.74, y: 0.94, es: "Paso 3 • Cuando acabe la cuenta atrás, toca 'Aceptar'.", en: "Step 3 • When the countdown ends, tap 'Accept'." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p3_03.png', step: 1, x: 0.07, y: 0.05, es: "Paso 3 • Vuelve atrás con la flecha ←.", en: "Step 3 • Go back with ←." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p4_card.png', step: 1, x: 0.50, y: 0.68, es: "Paso 4 • Toca 'Quitar ahorro de batería'.", en: "Step 4 • Tap 'Remove battery saver'." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p4_00.png', step: 1, x: 0.40, y: 0.42, es: "Paso 4 • Elige 'Sin restricciones' y vuelve ←.", en: "Step 4 • Select 'No restrictions' and go back ←." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p5_00.png', step: 2, x: 0.79, y: 0.05, es: "Paso 5 • En 'Autoencendido en segundo plano', toca la lupa 🔍 arriba.", en: "Step 5 • In 'Background autostart', tap the search icon 🔍 at top." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p5_01.png', step: 2, x: 0.30, y: 0.05, es: "Paso 5 • Escribe 'ModOff' en el buscador.", en: "Step 5 • Type 'ModOff' in the search box." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p5_02.png', step: 2, x: 0.85, y: 0.13, es: "Paso 5 • Activa el interruptor de ModOff.", en: "Step 5 • Turn ON the ModOff toggle." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p5_03.png', step: 2, x: 0.07, y: 0.05, es: "Paso 5 • Vuelve atrás a ModOff y toca 'Ya configuré lo disponible'.", en: "Step 5 • Go back to ModOff and tap 'I configured what's available'." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p6_card.png', step: 3, x: 0.50, y: 0.68, es: "Paso 6 • Toca 'Permitir acceso a notificaciones'.", en: "Step 6 • Tap 'Allow notification access'." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p6_00.png', step: 3, x: 0.86, y: 0.46, es: "Paso 6 • Activa 'Permitir acceso a las notificaciones'.", en: "Step 6 • Turn ON 'Allow notification access'." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p6_01.png', step: 3, x: 0.14, y: 0.88, es: "Paso 6 • En el aviso de 10 s, marca 'Soy consciente de los posibles riesgos...'.", en: "Step 6 • On the 10s prompt, check 'I'm aware of the possible risks...'." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_p6_01.png', step: 3, x: 0.74, y: 0.94, es: "Paso 6 • Al terminar la cuenta atrás, toca 'Aceptar' y vuelve atrás ←.", en: "Step 6 • When countdown finishes, tap 'Accept' and go back ←." },
-      { img: 'assets/tut_xiaomi/tut_xiaomi_done.png', step: 3, x: null, y: null, es: "✅ Listo: ModOff ya no pide más permisos.", en: "✅ Done: ModOff requires no more permissions." }
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p1_card.png', step: 0, x: 0.50, y: 0.680, es: "Paso 1 • 1. Toca 'Activar Superposición'.", en: "Step 1 • 1. Tap 'Enable Overlay'." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p1_00.png', step: 0, x: null, y: null, es: "Paso 1 • 2. En 'Mostrar sobre otras apps', desliza hacia abajo.", en: "Step 1 • 2. In 'Display over other apps', scroll down." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p1_01.png', step: 0, x: 0.35, y: 0.325, es: "Paso 1 • 3. Toca 'ModOff' en la lista.", en: "Step 1 • 3. Tap 'ModOff' in the list." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p1_02.png', step: 0, x: 0.875, y: 0.245, es: "Paso 1 • 4. Activa 'Permitir mostrar sobre otras apps'.", en: "Step 1 • 4. Enable 'Allow display over other apps'." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p1_03.png', step: 0, x: 0.065, y: 0.036, es: "Paso 1 • 5. Vuelve atrás con la flecha ←.", en: "Step 1 • 5. Go back with ←." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p2_card.png', step: 1, x: 0.50, y: 0.675, es: "Paso 2 • 1. Toca 'Permitir control de pantalla'.", en: "Step 2 • 1. Tap 'Allow screen control'." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p2_00.png', step: 1, x: 0.875, y: 0.295, es: "Paso 2 • 2. Activa 'Permitir cambios en la configuración del sistema'.", en: "Step 2 • 2. Enable 'Allow modifying system settings'." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p2_01.png', step: 1, x: 0.065, y: 0.036, es: "Paso 2 • 3. Vuelve atrás con la flecha ←.", en: "Step 2 • 3. Go back with ←." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p3_card.png', step: 2, x: 0.50, y: 0.805, es: "Paso 3 • 1. Toca 'Permitir acceso de uso'.", en: "Step 3 • 1. Tap 'Allow usage access'." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p3_00.png', step: 2, x: 0.875, y: 0.218, es: "Paso 3 • 2. Activa 'Permitir acceso a los datos de uso'.", en: "Step 3 • 2. Turn ON 'Permit usage access'." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p3_01.png', step: 2, x: 0.125, y: 0.855, es: "Paso 3 • 3. En el aviso de 10 s, marca la casilla de abajo.", en: "Step 3 • 3. On the 10s prompt, check the box below." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p3_02.png', step: 2, x: 0.74, y: 0.925, es: "Paso 3 • 4. Cuando acabe la cuenta atrás, toca 'Aceptar'.", en: "Step 3 • 4. When the countdown ends, tap 'Accept'." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p3_03.png', step: 2, x: 0.065, y: 0.036, es: "Paso 3 • 5. Vuelve atrás con la flecha ←.", en: "Step 3 • 5. Go back with ←." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p4_card.png', step: 3, x: 0.50, y: 0.680, es: "Paso 4 • 1. Toca 'Quitar ahorro de batería'.", en: "Step 4 • 1. Tap 'Remove battery saver'." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p4_00.png', step: 3, x: 0.40, y: 0.365, es: "Paso 4 • 2. Elige 'Sin restricciones' (si ya está marcado, déjalo así).", en: "Step 4 • 2. Select 'No restrictions' (if already selected, leave it)." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p4_01.png', step: 3, x: 0.065, y: 0.036, es: "Paso 4 • 3. Vuelve atrás con la flecha ←.", en: "Step 4 • 3. Go back with ←." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p5_card.png', step: 4, x: 0.50, y: 0.692, es: "Paso 5 • 1. Toca 'Activar Autoencendido'.", en: "Step 5 • 1. Tap 'Enable Autostart'." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p5_00.png', step: 4, x: 0.795, y: 0.036, es: "Paso 5 • 2. En 'Autoencendido en segundo plano', toca la lupa 🔍 arriba.", en: "Step 5 • 2. In 'Background autostart', tap the search icon 🔍 at top." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p5_01.png', step: 4, x: 0.30, y: 0.038, es: "Paso 5 • 3. Escribe 'ModOff' en el buscador.", en: "Step 5 • 3. Type 'ModOff' in the search box." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p5_02.png', step: 4, x: 0.870, y: 0.130, es: "Paso 5 • 4. Activa el interruptor de 'ModOff'.", en: "Step 5 • 4. Turn ON the ModOff toggle." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p5_03.png', step: 4, x: 0.065, y: 0.036, es: "Paso 5 • 5. Vuelve atrás con la flecha ←.", en: "Step 5 • 5. Go back with ←." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p6_card.png', step: 5, x: 0.50, y: 0.695, es: "Paso 6 • 1. Toca 'Permitir acceso a notificaciones'.", en: "Step 6 • 1. Tap 'Allow notification access'." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p6_00.png', step: 5, x: 0.875, y: 0.485, es: "Paso 6 • 2. Activa 'Permitir acceso a las notificaciones'.", en: "Step 6 • 2. Turn ON 'Allow notification access'." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p6_01.png', step: 5, x: 0.125, y: 0.855, es: "Paso 6 • 3. En el aviso de 10 s, marca 'Soy consciente de los posibles riesgos...'.", en: "Step 6 • 3. On the 10s prompt, check 'I'm aware of the possible risks...'." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p6_02.png', step: 5, x: 0.74, y: 0.925, es: "Paso 6 • 4. Cuando acabe la cuenta atrás, toca 'Aceptar'.", en: "Step 6 • 4. When countdown finishes, tap 'Accept'." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_p6_03.png', step: 5, x: 0.065, y: 0.036, es: "Paso 6 • 5. Vuelve atrás con la flecha ←.", en: "Step 6 • 5. Go back with ←." },
+      { img: 'assets/tut_xiaomi/tut_xiaomi_done.png', step: 5, x: null, y: null, es: "✅ Listo: ModOff ya no pide más permisos.", en: "✅ Done: ModOff requires no more permissions." }
     ];
     var zteFrames = [
-      { img: 'assets/tut_zte/tut_zte_p1_card.png', step: 0, x: 0.50, y: 0.615, es: "Paso 1 • Toca 'Abrir Ajustes de ModOff'.", en: "Step 1 • Tap 'Open ModOff Settings'." },
-      { img: 'assets/tut_zte/tut_zte_p1_00.png', step: 0, x: null, y: null, es: "Paso 1 • En Información de aplicaciones, desliza hacia abajo.", en: "Step 1 • In App info, scroll down." },
-      { img: 'assets/tut_zte/tut_zte_p1_00b.png', step: 0, x: null, y: null, es: "Paso 1 • Sigue bajando hasta 'Aplicaciones que no usas'.", en: "Step 1 • Keep scrolling down to 'Unused apps'." },
-      { img: 'assets/tut_zte/tut_zte_p1_01.png', step: 0, x: 0.89, y: 0.54, es: "Paso 1 • Desactiva 'Pausar actividad en la app si no se usa'.", en: "Step 1 • Turn OFF 'Pause app activity if unused'." },
-      { img: 'assets/tut_zte/tut_zte_p1_02.png', step: 0, x: 0.07, y: 0.04, es: "Paso 1 • Listo: vuelve atrás con la flecha ←.", en: "Step 1 • Done: go back with ←." },
-      { img: 'assets/tut_zte/tut_zte_p2_card.png', step: 0, x: 0.50, y: 0.631, es: "Paso 2 • Toca 'Permitir control de pantalla'.", en: "Step 2 • Tap 'Allow screen control'." },
-      { img: 'assets/tut_zte/tut_zte_p2_00.png', step: 0, x: 0.89, y: 0.52, es: "Paso 2 • Activa 'Permitir cambios en configuración del sistema'.", en: "Step 2 • Enable 'Allow modifying system settings'." },
-      { img: 'assets/tut_zte/tut_zte_p2_01.png', step: 0, x: 0.07, y: 0.04, es: "Paso 2 • Listo: vuelve atrás con la flecha ←.", en: "Step 2 • Done: go back with ←." },
-      { img: 'assets/tut_zte/tut_zte_p3_card.png', step: 1, x: 0.50, y: 0.680, es: "Paso 3 • Toca 'Permitir acceso de uso'.", en: "Step 3 • Tap 'Allow usage access'." },
-      { img: 'assets/tut_zte/tut_zte_p3_01.png', step: 1, x: 0.89, y: 0.41, es: "Paso 3 • Activa 'Apps con acceso de uso'.", en: "Step 3 • Enable 'Permit usage access'." },
-      { img: 'assets/tut_zte/tut_zte_p3_02.png', step: 1, x: 0.07, y: 0.04, es: "Paso 3 • Listo: vuelve atrás con la flecha ←.", en: "Step 3 • Done: go back with ←." },
-      { img: 'assets/tut_zte/tut_zte_p4_card.png', step: 2, x: 0.50, y: 0.632, es: "Paso 4 • Toca 'Quitar ahorro de batería'.", en: "Step 4 • Tap 'Remove battery saver'." },
-      { img: 'assets/tut_zte/tut_zte_p4_00.png', step: 2, x: 0.25, y: 0.69, es: "Paso 4 • En Ajustes, entra a 'Batería'.", en: "Step 4 • In Settings, open 'Battery'." },
-      { img: 'assets/tut_zte/tut_zte_p4_01.png', step: 2, x: 0.28, y: 0.47, es: "Paso 4 • Toca 'Gestión inteligente'.", en: "Step 4 • Tap 'Smart management'." },
-      { img: 'assets/tut_zte/tut_zte_p4_02.png', step: 2, x: 0.262, y: 0.782, es: "Paso 4 • Busca y toca 'ModOff' en la lista.", en: "Step 4 • Find and tap 'ModOff' in the list." },
-      { img: 'assets/tut_zte/tut_zte_p4_03.png', step: 2, x: 0.84, y: 0.30, es: "Paso 4 • Toca cada una de las 3 opciones (Autoinicio, Inicio relacionado y Segundo plano).", en: "Step 4 • Tap each of the 3 options (Autostart, Related start, Background)." },
-      { img: 'assets/tut_zte/tut_zte_p4_04.png', step: 2, x: 0.25, y: 0.87, es: "Paso 4 • Selecciona 'Permitir' en cada una.", en: "Step 4 • Select 'Allow' on each one." },
-      { img: 'assets/tut_zte/tut_zte_p4_05.png', step: 2, x: 0.07, y: 0.04, es: "Paso 4 • Listo: las 3 en 'Permitir'. Vuelve atrás con ← hasta ModOff.", en: "Step 4 • Done: all 3 set to 'Allow'. Go back with ← to ModOff." },
-      { img: 'assets/tut_zte/tut_zte_p4_card.png', step: 2, x: 0.50, y: 0.800, es: "Paso 4 • Toca 'Ya activé las 3 opciones en Permitir'.", en: "Step 4 • Tap 'I enabled all 3 options to Allow'." },
-      { img: 'assets/tut_zte/tut_zte_p6_card.png', step: 3, x: 0.50, y: 0.692, es: "Paso 5 • Toca 'Permitir acceso a notificaciones'.", en: "Step 5 • Tap 'Allow notification access'." },
-      { img: 'assets/tut_zte/tut_zte_p6_00.png', step: 3, x: 0.25, y: 0.48, es: "Paso 5 • En Notificaciones de apps y dispositivos, toca 'ModOff'.", en: "Step 5 • In Device & app notifications, tap 'ModOff'." },
-      { img: 'assets/tut_zte/tut_zte_p6_01.png', step: 3, x: 0.89, y: 0.47, es: "Paso 5 • Activa 'Permitir acceso a las notificaciones'.", en: "Step 5 • Enable 'Allow notification access'." },
-      { img: 'assets/tut_zte/tut_zte_p6_02.png', step: 3, x: 0.50, y: 0.72, es: "Paso 5 • Confirma tocando 'Permitir'.", en: "Step 5 • Confirm by tapping 'Allow'." },
-      { img: 'assets/tut_zte/tut_zte_p6_03.png', step: 3, x: 0.07, y: 0.04, es: "Paso 5 • Vuelve atrás con ← hasta ModOff.", en: "Step 5 • Go back with ← to ModOff." },
-      { img: 'assets/tut_zte/tut_zte_done.png', step: 3, x: null, y: null, es: "✅ Listo: ModOff ya no pide más permisos.", en: "✅ Done: ModOff requires no more permissions." }
+      { img: 'assets/tut_zte/tut_zte_p1_card.png', step: 0, x: 0.50, y: 0.615, es: "Paso 1 • 1. Toca 'Abrir Ajustes de ModOff'.", en: "Step 1 • 1. Tap 'Open ModOff Settings'." },
+      { img: 'assets/tut_zte/tut_zte_p1_00.png', step: 0, x: null, y: null, es: "Paso 1 • 2. En Información de aplicaciones, desliza hacia abajo.", en: "Step 1 • 2. In App info, scroll down." },
+      { img: 'assets/tut_zte/tut_zte_p1_00b.png', step: 0, x: null, y: null, es: "Paso 1 • 3. Sigue bajando hasta 'Aplicaciones que no usas'.", en: "Step 1 • 3. Keep scrolling down to 'Unused apps'." },
+      { img: 'assets/tut_zte/tut_zte_p1_01.png', step: 0, x: 0.89, y: 0.54, es: "Paso 1 • 4. Desactiva 'Pausar actividad en la app si no se usa'.", en: "Step 1 • 4. Turn OFF 'Pause app activity if unused'." },
+      { img: 'assets/tut_zte/tut_zte_p1_02.png', step: 0, x: 0.07, y: 0.04, es: "Paso 1 • 5. Vuelve atrás con la flecha ←.", en: "Step 1 • 5. Go back with ←." },
+      { img: 'assets/tut_zte/tut_zte_p2_card.png', step: 1, x: 0.50, y: 0.631, es: "Paso 2 • 1. Toca 'Permitir control de pantalla'.", en: "Step 2 • 1. Tap 'Allow screen control'." },
+      { img: 'assets/tut_zte/tut_zte_p2_00.png', step: 1, x: 0.89, y: 0.52, es: "Paso 2 • 2. Activa 'Permitir cambios en configuración del sistema'.", en: "Step 2 • 2. Enable 'Allow modifying system settings'." },
+      { img: 'assets/tut_zte/tut_zte_p2_01.png', step: 1, x: 0.07, y: 0.04, es: "Paso 2 • 3. Vuelve atrás con la flecha ←.", en: "Step 2 • 3. Go back with ←." },
+      { img: 'assets/tut_zte/tut_zte_p3_card.png', step: 2, x: 0.50, y: 0.680, es: "Paso 3 • 1. Toca 'Permitir acceso de uso'.", en: "Step 3 • 1. Tap 'Allow usage access'." },
+      { img: 'assets/tut_zte/tut_zte_p3_01.png', step: 2, x: 0.89, y: 0.41, es: "Paso 3 • 2. Activa 'Apps con acceso de uso'.", en: "Step 3 • 2. Enable 'Permit usage access'." },
+      { img: 'assets/tut_zte/tut_zte_p3_02.png', step: 2, x: 0.07, y: 0.04, es: "Paso 3 • 3. Vuelve atrás con la flecha ←.", en: "Step 3 • 3. Go back with ←." },
+      { img: 'assets/tut_zte/tut_zte_p4_card.png', step: 3, x: 0.50, y: 0.632, es: "Paso 4 • 1. Toca 'Quitar ahorro de batería'.", en: "Step 4 • 1. Tap 'Remove battery saver'." },
+      { img: 'assets/tut_zte/tut_zte_p4_00.png', step: 3, x: 0.25, y: 0.675, es: "Paso 4 • 2. En Ajustes, entra a 'Batería'.", en: "Step 4 • 2. In Settings, open 'Battery'." },
+      { img: 'assets/tut_zte/tut_zte_p4_01.png', step: 3, x: 0.28, y: 0.475, es: "Paso 4 • 3. Toca 'Gestión inteligente'.", en: "Step 4 • 3. Tap 'Smart management'." },
+      { img: 'assets/tut_zte/tut_zte_p4_02.png', step: 3, x: 0.262, y: 0.782, es: "Paso 4 • 4. Busca y toca 'ModOff' en la lista.", en: "Step 4 • 4. Find and tap 'ModOff' in the list." },
+      { img: 'assets/tut_zte/tut_zte_p4_03.png', step: 3, x: 0.84, y: 0.30, es: "Paso 4 • 5. Toca cada una de las 3 opciones (Autoinicio, Inicio relacionado y Segundo plano).", en: "Step 4 • 5. Tap each of the 3 options (Autostart, Related start, Background)." },
+      { img: 'assets/tut_zte/tut_zte_p4_04.png', step: 3, x: 0.22, y: 0.862, es: "Paso 4 • 6. Selecciona 'Permitir' en cada una.", en: "Step 4 • 6. Select 'Allow' on each one." },
+      { img: 'assets/tut_zte/tut_zte_p4_05.png', step: 3, x: 0.07, y: 0.04, es: "Paso 4 • 7. Vuelve atrás con ← hasta ModOff.", en: "Step 4 • 7. Go back with ← to ModOff." },
+      { img: 'assets/tut_zte/tut_zte_p4_card.png', step: 3, x: 0.50, y: 0.800, es: "Paso 4 • 8. Toca 'Ya activé las 3 opciones en Permitir'.", en: "Step 4 • 8. Tap 'I enabled all 3 options to Allow'." },
+      { img: 'assets/tut_zte/tut_zte_p6_card.png', step: 4, x: 0.50, y: 0.692, es: "Paso 5 • 1. Toca 'Permitir acceso a notificaciones'.", en: "Step 5 • 1. Tap 'Allow notification access'." },
+      { img: 'assets/tut_zte/tut_zte_p6_00.png', step: 4, x: 0.25, y: 0.48, es: "Paso 5 • 2. En Notificaciones de apps y dispositivos, toca 'ModOff'.", en: "Step 5 • 2. In Device & app notifications, tap 'ModOff'." },
+      { img: 'assets/tut_zte/tut_zte_p6_01.png', step: 4, x: 0.89, y: 0.455, es: "Paso 5 • 3. Activa 'Permitir acceso a las notificaciones'.", en: "Step 5 • 3. Enable 'Allow notification access'." },
+      { img: 'assets/tut_zte/tut_zte_p6_02.png', step: 4, x: 0.50, y: 0.710, es: "Paso 5 • 4. Confirma tocando 'Permitir'.", en: "Step 5 • 4. Confirm by tapping 'Allow'." },
+      { img: 'assets/tut_zte/tut_zte_p6_03.png', step: 4, x: 0.07, y: 0.04, es: "Paso 5 • 5. Vuelve atrás con ← hasta ModOff.", en: "Step 5 • 5. Go back with ← to ModOff." },
+      { img: 'assets/tut_zte/tut_zte_done.png', step: 4, x: null, y: null, es: "✅ Listo: ModOff ya no pide más permisos.", en: "✅ Done: ModOff requires no more permissions." }
     ];
     var activePlaylist = 'oppo';
     var oppoIdx = 0;
@@ -2130,51 +2138,55 @@
         document.getElementById('tut-tab-0'),
         document.getElementById('tut-tab-1'),
         document.getElementById('tut-tab-2'),
-        document.getElementById('tut-tab-3')
+        document.getElementById('tut-tab-3'),
+        document.getElementById('tut-tab-4'),
+        document.getElementById('tut-tab-5')
       ];
+      var defs;
       if (activePlaylist === 'config') {
         title.textContent = isEn ? 'Tutorial • Schedules, Naps & Apps' : 'Tutorial • Horarios, Siestas y Apps';
-        tabs[0].textContent = isEn ? 'Night' : 'Noche';
-        tabs[0].onclick = function () { jumpOppoStep(0); };
-        tabs[1].textContent = isEn ? 'Naps' : 'Siestas';
-        tabs[1].onclick = function () { jumpOppoStep(2); };
-        tabs[2].textContent = 'Apps';
-        tabs[2].onclick = function () { jumpOppoStep(4); };
-        tabs[3].classList.add('hidden');
+        defs = [
+          { l: isEn ? '1. Night' : '1. Noche', idx: 0 },
+          { l: isEn ? '2. Naps' : '2. Siestas', idx: 2 },
+          { l: '3. Apps', idx: 4 }
+        ];
       } else if (activePlaylist === 'xiaomi') {
         title.textContent = isEn ? 'Xiaomi / Redmi Tutorial • Permissions' : 'Tutorial Xiaomi / Redmi • Permisos';
-        tabs[0].textContent = isEn ? 'Steps 1-2' : 'Pasos 1-2';
-        tabs[0].onclick = function () { jumpOppoStep(0); };
-        tabs[1].textContent = isEn ? 'Usage & Batt' : 'Uso y Bat.';
-        tabs[1].onclick = function () { jumpOppoStep(5); };
-        tabs[2].textContent = isEn ? 'Autostart' : 'Autoencendido';
-        tabs[2].onclick = function () { jumpOppoStep(12); };
-        tabs[3].textContent = isEn ? 'Notif.' : 'Notif.';
-        tabs[3].onclick = function () { jumpOppoStep(16); };
-        tabs[3].classList.remove('hidden');
+        defs = [
+          { l: isEn ? '1. Protection' : '1. Protección', idx: 0 },
+          { l: isEn ? '2. Screen' : '2. Pantalla', idx: 5 },
+          { l: isEn ? '3. Usage' : '3. Uso', idx: 8 },
+          { l: isEn ? '4. Battery' : '4. Batería', idx: 13 },
+          { l: isEn ? '5. Autostart' : '5. Autoencendido', idx: 16 },
+          { l: isEn ? '6. Notif.' : '6. Notificaciones', idx: 21 }
+        ];
       } else if (activePlaylist === 'zte') {
         title.textContent = isEn ? 'ZTE / Android Go Tutorial • Permissions' : 'Tutorial ZTE / Otros • Permisos';
-        tabs[0].textContent = isEn ? 'Steps 1-2' : 'Pasos 1-2';
-        tabs[0].onclick = function () { jumpOppoStep(0); };
-        tabs[1].textContent = isEn ? 'Usage' : 'Datos uso';
-        tabs[1].onclick = function () { jumpOppoStep(8); };
-        tabs[2].textContent = isEn ? 'Battery' : 'Batería';
-        tabs[2].onclick = function () { jumpOppoStep(11); };
-        tabs[3].textContent = isEn ? 'Notif.' : 'Notif.';
-        tabs[3].onclick = function () { jumpOppoStep(19); };
-        tabs[3].classList.remove('hidden');
+        defs = [
+          { l: isEn ? '1. Protection' : '1. Protección', idx: 0 },
+          { l: isEn ? '2. Screen' : '2. Pantalla', idx: 5 },
+          { l: isEn ? '3. Usage' : '3. Uso', idx: 8 },
+          { l: isEn ? '4. Battery' : '4. Batería', idx: 11 },
+          { l: isEn ? '5. Notif.' : '5. Notificaciones', idx: 19 }
+        ];
       } else {
         title.textContent = isEn ? 'OPPO Tutorial • Permissions' : 'Tutorial OPPO • Permisos';
-        tabs[0].textContent = isEn ? 'Step 1' : 'Paso 1';
-        tabs[0].onclick = function () { jumpOppoStep(0); };
-        tabs[1].textContent = isEn ? 'Step 2' : 'Paso 2';
-        tabs[1].onclick = function () { jumpOppoStep(11); };
-        tabs[2].textContent = isEn ? 'Step 3' : 'Paso 3';
-        tabs[2].onclick = function () { jumpOppoStep(15); };
-        tabs[3].textContent = isEn ? 'Step 4' : 'Paso 4';
-        tabs[3].onclick = function () { jumpOppoStep(19); };
-        tabs[3].classList.remove('hidden');
+        defs = [
+          { l: isEn ? '1. Protection' : '1. Protección', idx: 0 },
+          { l: isEn ? '2. Screen' : '2. Pantalla', idx: 11 },
+          { l: isEn ? '3. Usage' : '3. Uso', idx: 15 },
+          { l: isEn ? '4. Notif.' : '4. Notificaciones', idx: 19 }
+        ];
       }
+      tabs.forEach(function (tabEl, i) {
+        if (i < defs.length) {
+          tabEl.textContent = defs[i].l;
+          tabEl.onclick = (function (targetIdx) { return function () { jumpOppoStep(targetIdx); }; })(defs[i].idx);
+          tabEl.classList.remove('hidden');
+        } else {
+          tabEl.classList.add('hidden');
+        }
+      });
     }
 
     var FRAME_DURATION_MS = 3800;
@@ -2221,8 +2233,9 @@
       } else {
         dot.classList.add('hidden');
       }
-      for (var t = 0; t < 4; t++) {
-        document.getElementById('tut-tab-' + t).classList.toggle('active', t === f.step);
+      for (var t = 0; t < 6; t++) {
+        var tabEl = document.getElementById('tut-tab-' + t);
+        if (tabEl) tabEl.classList.toggle('active', t === f.step);
       }
       var playBtn = document.getElementById('tut-play-btn');
       playBtn.textContent = oppoPlaying
@@ -2332,8 +2345,8 @@
       xiaomi: {
         hasPlayer: true,
         thumb: 'assets/tut_xiaomi/tut_xiaomi_p1_card.png',
-        playEs: 'Ver tutorial Xiaomi / Redmi (21 pasos)',
-        playEn: 'Watch Xiaomi / Redmi walkthrough (21 steps)',
+        playEs: 'Ver tutorial Xiaomi / Redmi (27 pasos)',
+        playEn: 'Watch Xiaomi / Redmi walkthrough (27 steps)',
         titleEs: '2. Gestión de permisos (Xiaomi / Redmi)',
         titleEn: '2. Permission setup (Xiaomi / Redmi)',
         descEs: 'Recorrido real en Xiaomi / Redmi (HyperOS 2.0): Superposición, Batería sin restricciones, Autoencendido en segundo plano y Notificaciones.',
