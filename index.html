@@ -2292,11 +2292,10 @@
         activePlaylist = 'oppo';
       }
       oppoIdx = 0;
-      oppoPlaying = true;
       setupModalTabs();
-      document.getElementById('tut-modal').classList.add('open');
-      document.getElementById('tut-play-btn').textContent = '⏸';
-      renderOppoFrame();
+      var dlg = document.getElementById('oppo-player-modal');
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      startOppoPlayback();
     }
 
     var currentTutBrand = 'oppo';
