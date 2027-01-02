@@ -131,6 +131,7 @@
     <div class="top-bar">
       <button id="btn-es" class="lang-btn active" onclick="setLang('es')">Español</button>
       <button id="btn-en" class="lang-btn" onclick="setLang('en')">English</button>
+      <button id="btn-pt" class="lang-btn" onclick="setLang('pt')">Português</button>
     </div>
 
     <!-- ==================== ESPAÑOL ==================== -->
@@ -140,7 +141,7 @@
         <div>
           <h1>Política de Privacidad</h1>
           <div class="meta"><strong>ModOff</strong> • Package: <code>com.modoff.app</code></div>
-          <div class="meta">Última actualización: 30 de diciembre de 2026</div>
+          <div class="meta">Última actualización: 2 de enero de 2027</div>
         </div>
       </div>
 
@@ -160,10 +161,10 @@
       <h2>2. Uso de Permisos y Datos del Dispositivo</h2>
       <p>Todos los datos se procesan localmente y se guardan en el almacenamiento privado de la app. ModOff <strong>no utiliza el Servicio de Accesibilidad</strong>, ni Administrador de Dispositivos, ni micrófono, cámara o ubicación.</p>
       <ul>
-        <li><strong>Acceso a Notificaciones (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> Reconoce qué app de audio o video está reproduciendo (título, autor y estado) para poder pausarla al dormirte, y detecta llamadas entrantes para no interrumpirlas. Nunca lee ni responde chats ni graba llamadas.</li>
-        <li><strong>Acceso a Datos de Uso (<code>PACKAGE_USAGE_STATS</code>):</strong> Detecta qué app está en pantalla para identificar inactividad y calcular las estadísticas locales de uso. No lee contenido interno ni historial web.</li>
+        <li><strong>Acceso a Notificaciones (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> Reconoce qué app de audio o video está reproduciendo (título, autor y estado) para poder pausarla al dormirte, y detecta llamadas entrantes para no interrumpirlas. Android permite a ModOff recibir las notificaciones del teléfono. De las tarjetas de reproducción y de las apps de video, música y navegadores, puede leer y anotar en el registro local el título y el texto de sus notificaciones; si una de esas apps avisa de un mensaje, ese aviso puede quedar incluido. No guarda el texto de las notificaciones de otras apps, no abre ni responde chats, no graba llamadas y no envía nada de esto a ningún servidor.</li>
+        <li><strong>Acceso a Datos de Uso (<code>PACKAGE_USAGE_STATS</code>):</strong> Detecta qué app está en pantalla para identificar inactividad, calcular las estadísticas locales de uso y preparar el aviso de la mañana sobre aplicaciones que siguieron encendidas de noche (nombre, hora de inicio y duración), también con ModOff apagado. Los avisos de los últimos 30 días se guardan solo en tu teléfono y puedes borrarlos desde la tarjeta «Avisos en pantalla». No lee contenido interno ni historial web.</li>
         <li><strong>Modificar Ajustes del Sistema (<code>WRITE_SETTINGS</code>):</strong> Reduce temporalmente el tiempo de apagado de pantalla cuando te duermes y restaura tu configuración original al despertar.</li>
-        <li><strong>Aparecer sobre otras Aplicaciones (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Muestra el aviso de 30 segundos antes de suspender y la cortina negra de apagado. En dispositivos Android Go donde el sistema deshabilita esta función, ModOff no la exige.</li>
+        <li><strong>Aparecer sobre otras Aplicaciones (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Muestra el aviso de 30 segundos antes de suspender, la cortina negra de apagado y avisos breves de unos segundos. En dispositivos Android Go donde el sistema deshabilita esta función, ModOff no la exige y esos avisos breves pueden verse solo al abrir la app.</li>
         <li><strong>No Molestar (<code>ACCESS_NOTIFICATION_POLICY</code>):</strong> Activa el modo prioritario al dormirte respetando llamadas y alarmas, y restaura tu configuración previa al desbloquear.</li>
         <li><strong>Actividad en Segundo Plano (Batería):</strong> Evita que el ahorro de batería cierre ModOff durante la noche.</li>
         <li><strong>Sensores Físicos (Acelerómetro, Giroscopio, Proximidad física y Luz):</strong> Detectan si estás moviendo o usando el teléfono para evitar apagados mientras estás despierto. Solo se registran los sensores físicos disponibles en tu modelo.</li>
@@ -171,7 +172,7 @@
         <li><strong>Audio y Alarmas (<code>MODIFY_AUDIO_SETTINGS</code>):</strong> Atenúa gradualmente el volumen multimedia antes de pausar y lo restaura al despertar, sin cambiar el volumen de timbre ni de alarmas. Para los avisos previos al sueño, lee (sin modificar) el volumen de alarma, el modo del timbre y la hora de la próxima alarma.</li>
         <li><strong>Acceso a Red, Estado de Red y Licencias de Google Play (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>BILLING</code> / <code>CHECK_LICENSE</code>):</strong> ModOff no utiliza estos permisos para conectarse a servidores propios ni enviar datos del usuario. Son añadidos automáticamente por las librerías oficiales de Google y AndroidX (<code>Google Play Billing</code> para compras, <code>Google Play In-App Review</code> y <code>AndroidX WorkManager</code> para tareas locales programadas) y por el sistema de distribución de Google Play.</li>
       </ul>
-      <p><strong>Registro de diagnóstico local:</strong> ModOff guarda localmente un historial técnico (hasta 30 días, excluido de copias en la nube) que se borra al desinstalar la app. En la beta privada puedes compartir voluntariamente una copia cifrada con títulos ocultos mediante la app que elijas.</p>
+      <p><strong>Registro de diagnóstico local:</strong> ModOff guarda localmente un historial técnico con eventos, nombres de aplicaciones y títulos de contenido o de notificaciones (hasta 30 días, excluido de copias en la nube) que se borra al desinstalar la app. En la beta privada puedes compartir voluntariamente una copia cifrada con títulos ocultos mediante la app que elijas.</p>
       <p>Puedes revocar cualquier permiso en cualquier momento desde los Ajustes de Android o desinstalar ModOff inmediatamente.</p>
 
       <h2>3. Compras y Suscripciones (ModOff Pro)</h2>
@@ -203,7 +204,7 @@
         <div>
           <h1>Privacy Policy</h1>
           <div class="meta"><strong>ModOff</strong> • Package: <code>com.modoff.app</code></div>
-          <div class="meta">Last updated: December 30, 2026</div>
+          <div class="meta">Last updated: January 2, 2027</div>
         </div>
       </div>
 
@@ -223,10 +224,10 @@
       <h2>2. Permissions &amp; On-Device Data Usage</h2>
       <p>All data is processed locally and stored in the app's private storage. ModOff <strong>does not use Accessibility Services</strong>, Device Administrator, microphone, camera, or location.</p>
       <ul>
-        <li><strong>Notification Access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> Recognizes active media sessions (app, title, playback state) to pause playback when you fall asleep, and detects incoming calls so they are not interrupted. It never reads or replies to chats and never records calls.</li>
-        <li><strong>Usage Data Access (<code>PACKAGE_USAGE_STATS</code>):</strong> Checks which app is currently on screen to detect inactivity and compute local usage statistics. It does not read app content or browsing history.</li>
+        <li><strong>Notification Access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> Recognizes active media sessions (app, title, playback state) to pause playback when you fall asleep, and detects incoming calls so they are not interrupted. Android allows ModOff to receive the phone's notifications. For playback cards and for video, music and browser apps, it may read the title and text of their notifications and write them to the local log; if one of those apps notifies you of a message, that notification may be included. It does not store the text of other apps' notifications, does not open or reply to chats, does not record calls, and does not send any of this to a server.</li>
+        <li><strong>Usage Data Access (<code>PACKAGE_USAGE_STATS</code>):</strong> Checks which app is currently on screen to detect inactivity, compute local usage statistics and prepare the morning notice about apps that stayed on overnight (name, start time and duration), also while ModOff is off. Notices from the last 30 days are stored only on your phone and you can delete them from the “On-screen notices” card. It does not read app content or browsing history.</li>
         <li><strong>Modify System Settings (<code>WRITE_SETTINGS</code>):</strong> Temporarily shortens the screen timeout when sleep is detected and restores your original setting when you wake up.</li>
-        <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Displays the 30-second pre-sleep warning and blackout screen. On Android Go devices where overlays are disabled by the OS, ModOff does not require this permission.</li>
+        <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Displays the 30-second pre-sleep warning, the blackout screen and brief notices lasting a few seconds. On Android Go devices where overlays are disabled by the OS, ModOff does not require this permission and those brief notices may be seen only when you open the app.</li>
         <li><strong>Do Not Disturb (<code>ACCESS_NOTIFICATION_POLICY</code>):</strong> Enables priority Do Not Disturb while allowing calls and alarms, and restores your previous setting upon unlock.</li>
         <li><strong>Background Battery Exemption:</strong> Prevents aggressive battery savers from stopping ModOff overnight.</li>
         <li><strong>Device Sensors (Accelerometer, Gyroscope, Physical Proximity, Light):</strong> Detect physical movement or hand gestures so ModOff does not turn off while you are awake. Only physical sensors present on your device are registered.</li>
@@ -234,7 +235,7 @@
         <li><strong>Audio &amp; Alarms (<code>MODIFY_AUDIO_SETTINGS</code>):</strong> Gradually lowers media volume before pausing and restores it when you wake up, without modifying ringer or alarm volume. For pre-sleep reminders, it reads (without changing) alarm volume, ringer mode, and next alarm time.</li>
         <li><strong>Network Access, Network State &amp; Google Play Licensing (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>BILLING</code> / <code>CHECK_LICENSE</code>):</strong> ModOff does not use these permissions to connect to any servers of its own or transmit user data. They are automatically included by official Google and AndroidX libraries (<code>Google Play Billing</code> for purchases, <code>Google Play In-App Review</code>, and <code>AndroidX WorkManager</code> for local scheduled tasks) and by Google Play's standard distribution and licensing checks.</li>
       </ul>
-      <p><strong>Local diagnostic log:</strong> ModOff stores a local technical history (up to 30 days, excluded from cloud backups) that is deleted upon uninstallation. In private beta, you may optionally share an encrypted copy with media titles redacted via the app of your choice.</p>
+      <p><strong>Local diagnostic log:</strong> ModOff stores a local technical history with events, app names, and content or notification titles (up to 30 days, excluded from cloud backups) that is deleted upon uninstallation. In private beta, you may optionally share an encrypted copy with media titles redacted via the app of your choice.</p>
       <p>You may revoke any permission at any time in Android Settings or uninstall ModOff immediately.</p>
 
       <h2>3. In-App Purchases &amp; Subscriptions (ModOff Pro)</h2>
@@ -258,19 +259,74 @@
         © 2026 ModOff • Peter Rodríguez. All rights reserved.
       </div>
     </div>
+
+    <div id="content-pt" class="hidden">
+      <div class="header">
+        <div class="logo-badge">💤</div>
+        <div>
+          <h1>Política de Privacidade</h1>
+          <div class="meta"><strong>ModOff</strong> • Package: <code>com.modoff.app</code></div>
+          <div class="meta">Última atualização: 2 de janeiro de 2027</div>
+        </div>
+      </div>
+
+      <p>A privacidade é o pilar central do <strong>ModOff</strong> («o aplicativo»). Esta política descreve de forma clara e transparente como o aplicativo funciona e como trata as informações dentro do seu dispositivo.</p>
+
+      <h2>1. Processamento 100% Local e Sem Servidores</h2>
+      <p>O ModOff realiza toda a detecção <span class="badge">dentro do seu telefone</span>:</p>
+      <ul>
+        <li><strong>Sem Servidores Próprios:</strong> O ModOff não tem servidores externos nem bancos de dados na nuvem e não envia para fora do telefone os dados que processa.</li>
+        <li><strong>Sem Contas de Usuário:</strong> Não solicitamos cadastro, nomes, e-mails, números de telefone nem listas de contatos.</li>
+        <li><strong>Sem Publicidade nem Análise:</strong> O ModOff não inclui anúncios nem SDKs de rastreamento ou análise (como Google Analytics, Firebase Analytics ou Facebook SDK). As compras e avaliações usam somente as bibliotecas oficiais do Google Play, sujeitas à política de privacidade do Google.</li>
+        <li><strong>Identificadores:</strong> Não lemos IMEI, IMSI nem o ID de publicidade (GAID). A versão beta privada usa o <code>ANDROID_ID</code> somente de forma local para gerar o código de teste do dispositivo.</li>
+      </ul>
+
+      <h2>2. Uso de Permissões e Dados do Dispositivo</h2>
+      <p>Todos os dados são processados localmente e guardados no armazenamento privado do app. O ModOff <strong>não usa o Serviço de Acessibilidade</strong>, nem Administrador do Dispositivo, microfone, câmera ou localização.</p>
+      <ul>
+        <li><strong>Acesso a Notificações (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>):</strong> Reconhece qual app de áudio ou vídeo está reproduzindo (título, autor e estado) para poder pausá-lo quando você adormece, e detecta chamadas recebidas para não interrompê-las. O Android permite ao ModOff receber as notificações do telefone. Dos cartões de reprodução e dos apps de vídeo, música e navegadores, pode ler e anotar no registro local o título e o texto das suas notificações; se um desses apps avisar sobre uma mensagem, esse aviso pode ficar incluído. Não guarda o texto das notificações de outros apps, não abre nem responde conversas, não grava chamadas e não envia nada disso a nenhum servidor.</li>
+        <li><strong>Acesso a Dados de Uso (<code>PACKAGE_USAGE_STATS</code>):</strong> Detecta qual app está na tela para identificar inatividade, calcular as estatísticas locais de uso e preparar o aviso da manhã sobre aplicativos que continuaram ligados durante a noite (nome, hora de início e duração), também com o ModOff desligado. Os avisos dos últimos 30 dias ficam salvos somente no seu telefone e você pode apagá-los no cartão «Avisos na tela». Não lê o conteúdo dos apps nem o histórico de navegação.</li>
+        <li><strong>Modificar Configurações do Sistema (<code>WRITE_SETTINGS</code>):</strong> Reduz temporariamente o tempo de desligamento da tela quando você adormece e restaura a sua configuração original ao acordar.</li>
+        <li><strong>Exibir sobre outros Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Mostra o aviso de 30 segundos antes de suspender, a cortina preta de desligamento e avisos breves de alguns segundos. Em dispositivos Android Go nos quais o sistema desativa esta função, o ModOff não a exige e esses avisos breves podem ser vistos somente ao abrir o app.</li>
+        <li><strong>Não Perturbe (<code>ACCESS_NOTIFICATION_POLICY</code>):</strong> Ativa o modo prioritário quando você adormece, respeitando chamadas e alarmes, e restaura a sua configuração anterior ao desbloquear.</li>
+        <li><strong>Atividade em Segundo Plano (Bateria):</strong> Evita que a economia de bateria feche o ModOff durante a noite.</li>
+        <li><strong>Sensores Físicos (Acelerômetro, Giroscópio, Proximidade física e Luz):</strong> Detectam se você está movendo ou usando o telefone para evitar desligamentos enquanto está acordado. Somente são registrados os sensores físicos disponíveis no seu modelo.</li>
+        <li><strong>Lista de Aplicativos Instalados:</strong> Consulta somente os apps com ícone de início no seu telefone para que você escolha quais monitorar. A lista não é enviada a nenhum servidor.</li>
+        <li><strong>Áudio e Alarmes (<code>MODIFY_AUDIO_SETTINGS</code>):</strong> Abaixa gradualmente o volume multimídia antes de pausar e o restaura ao acordar, sem mudar o volume do toque nem dos alarmes. Para os avisos antes de dormir, lê (sem modificar) o volume do alarme, o modo do toque e a hora do próximo alarme.</li>
+        <li><strong>Acesso à Rede, Estado da Rede e Licenças do Google Play (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>BILLING</code> / <code>CHECK_LICENSE</code>):</strong> O ModOff não usa essas permissões para se conectar a servidores próprios nem para enviar dados do usuário. Elas são adicionadas automaticamente pelas bibliotecas oficiais do Google e do AndroidX (<code>Google Play Billing</code> para compras, <code>Google Play In-App Review</code> e <code>AndroidX WorkManager</code> para tarefas locais programadas) e pelo sistema de distribuição do Google Play.</li>
+      </ul>
+      <p><strong>Registro de diagnóstico local:</strong> O ModOff guarda localmente um histórico técnico com eventos, nomes de aplicativos e títulos de conteúdo ou de notificações (até 30 dias, excluído das cópias na nuvem) que é apagado ao desinstalar o app. Na beta privada, você pode compartilhar voluntariamente uma cópia criptografada, com os títulos ocultos, pelo app que escolher.</p>
+      <p>Você pode revogar qualquer permissão a qualquer momento nas Configurações do Android ou desinstalar o ModOff imediatamente.</p>
+
+      <h2>3. Compras e Assinaturas (ModOff Pro)</h2>
+      <p>As compras ou assinaturas do ModOff Pro são processadas com segurança pela <code>Google Play Billing Library</code>. O ModOff não acessa nem armazena cartões nem dados financeiros; o estado do acesso fica vinculado à sua conta do Google Play.</p>
+
+      <h2>4. Marcas e Ícones de Terceiros</h2>
+      <p>Os nomes e ícones de outros aplicativos que aparecem no ModOff são lidos diretamente do seu próprio telefone somente para que você possa selecionar quais apps monitorar. Eles pertencem aos seus respectivos titulares; o ModOff não é afiliado a eles nem endossado por eles.</p>
+
+      <h2>5. Contato</h2>
+      <p>Se você tiver perguntas sobre esta Política de Privacidade ou sobre o funcionamento do app:<br>
+      • <strong>Desenvolvedor:</strong> Peter Rodríguez (C&amp;P Solutions)<br>
+      • <strong>E-mail de contato:</strong> <code>peter_corp@live.com</code>
+      </p>
+
+      <div class="footer">
+        © 2026 ModOff • Peter Rodríguez. Todos os direitos reservados.
+      </div>
+    </div>
   </div>
 
   <script>
     function setLang(lang) {
-      var isEn = lang === 'en';
-      document.getElementById('content-es').classList.toggle('hidden', isEn);
-      document.getElementById('content-en').classList.toggle('hidden', !isEn);
-      document.getElementById('btn-es').classList.toggle('active', !isEn);
-      document.getElementById('btn-en').classList.toggle('active', isEn);
-      document.documentElement.lang = isEn ? 'en' : 'es';
+      ['es', 'en', 'pt'].forEach(function (l) {
+        document.getElementById('content-' + l).classList.toggle('hidden', l !== lang);
+        document.getElementById('btn-' + l).classList.toggle('active', l === lang);
+      });
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
     }
-    if (navigator.language && !navigator.language.toLowerCase().startsWith('es')) {
-      setLang('en');
+    var userLang = (navigator.language || 'es').toLowerCase();
+    if (!userLang.startsWith('es')) {
+      setLang(userLang.startsWith('pt') ? 'pt' : 'en');
     }
   </script>
 </body>
